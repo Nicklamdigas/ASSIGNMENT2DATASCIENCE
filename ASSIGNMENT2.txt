@@ -1,0 +1,40 @@
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+import joblib
+
+
+
+data = {
+    'Vehicle_Speed': [70, 90, 50, 65, 110, 45, 80, 60, 100, 55],
+    'Road_Condition': [2, 1, 4, 3, 1, 5, 2, 3, 1, 4], # 1=Poor, 5=Excellent
+    'Seatbelt_Used': [1, 0, 1, 1, 0, 1, 0, 1, 0, 1], # 0=No, 1=Yes
+    'Severity_Score': [40, 75, 20, 35, 90, 15, 65, 30, 85, 25] # 0-100 scale
+}
+df = pd.DataFrame(data)
+
+X = df[['Vehicle_Speed', 'Road_Condition', 'Seatbelt_Used']]
+y = df['Severity_Score']
+
+
+model = LinearRegression()
+model.fit(X, y)
+
+print("Model has been trained.")
+
+
+model_filename = 'accident_severity_model.pkl'
+joblib.dump(model, model_filename)
+
+print(f"Model saved as '{model_filename}'")
+
+
+loaded_model = joblib.load(model_filename)
+
+print("Model loaded from file.")
+
+hypothetical_data = [[95, 1, 0]]
+
+predicted_severity = loaded_model.predict(hypothetical_data)
+
+print("--- Prediction Result ---")
+print(f"Predicted Severity Score: {predicted_severity[0]:.2f}")
